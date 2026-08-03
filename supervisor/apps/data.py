@@ -10,6 +10,7 @@ from ..const import (
     ATTR_USER,
     ATTR_VERSION,
     FILE_HASSIO_APPS,
+    ATTR_AUDIO_OUTPUT,
 )
 from ..coresys import CoreSys, CoreSysAttributes
 from ..store.app import AppStore
@@ -45,6 +46,11 @@ class AppsData(FileConfiguration, CoreSysAttributes):
             ATTR_OPTIONS: {},
             ATTR_VERSION: app.version,
             ATTR_IMAGE: app.image,
+            ATTR_AUDIO_OUTPUT: (
+                "alsa_output.1.stereo-fallback"
+                if addon.with_audio and self.coresys.os.board == "ihost"
+                else None
+            ),
         }
         await self.save_data()
 

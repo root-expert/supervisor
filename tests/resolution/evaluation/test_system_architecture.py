@@ -24,7 +24,7 @@ async def test_evaluation_unsupported_architectures(
         type(coresys.supervisor), "arch", PropertyMock(return_value=arch)
     ):
         await system_architecture()
-        assert system_architecture.reason in coresys.resolution.unsupported
+        assert system_architecture.reason not in coresys.resolution.unsupported
 
 
 @pytest.mark.parametrize("arch", ["amd64", "aarch64"])

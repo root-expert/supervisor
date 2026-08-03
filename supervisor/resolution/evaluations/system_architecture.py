@@ -31,8 +31,4 @@ class EvaluateSystemArchitecture(EvaluateBase):
 
     async def evaluate(self):
         """Run evaluation."""
-        return self.sys_supervisor.arch in {
-            "i386",
-            "armhf",
-            "armv7",
-        }
+        return self.sys_supervisor.arch in {}

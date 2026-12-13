@@ -43,9 +43,18 @@ RUN \
         LOCAL_WHEELS=; \
         echo "No local wheels found"; \
     fi && \
-    uv pip install --compile-bytecode --no-cache --no-build \
+    apk add --no-cache --virtual .build-deps \
+        build-base \
+        cmake \
+        linux-headers \
+        libffi-dev \
+        openssl-dev \
+        cargo \
+        rust \
+    && uv pip install --index-strategy unsafe-best-match --compile-bytecode --no-cache \
         -r requirements.txt \
-        ${LOCAL_WHEELS:+--find-links $LOCAL_WHEELS}
+        ${LOCAL_WHEELS:+--find-links $LOCAL_WHEELS} \
+    && apk del .build-deps
 
 # Install Home Assistant Supervisor
 ARG BUILD_VERSION="9999.9.9.dev9999"

@@ -17,6 +17,7 @@ MAP_CPU: dict[str, CpuArch] = {
     "armv8": CpuArch.AARCH64,
     "aarch64": CpuArch.AARCH64,
     "x86_64": CpuArch.AMD64,
+    "armv7": CpuArch.ARMV7,
 }
 
 

@@ -31,7 +31,7 @@ SUPERVISOR_DOCKER_NAME: str = f"{DOCKER_PREFIX}_supervisor"
 URL_HASSIO_APPS = "https://github.com/home-assistant/apps"
 URL_HASSIO_APPS_LEGACY = "https://github.com/home-assistant/addons"
 URL_HASSIO_APPARMOR = "https://version.home-assistant.io/apparmor_{channel}.txt"
-URL_HASSIO_VERSION = "https://version.home-assistant.io/{channel}.json"
+URL_HASSIO_VERSION = "https://raw.githubusercontent.com/root-expert/haos-version/main/{channel}.json"
 
 SUPERVISOR_DATA = Path("/data")
 
@@ -616,6 +616,7 @@ class CpuArch(StrEnum):
 
     AARCH64 = "aarch64"
     AMD64 = "amd64"
+    ARMV7 = "armv7"
 
 
 class FeatureFlag(StrEnum):

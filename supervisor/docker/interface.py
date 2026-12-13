@@ -68,6 +68,7 @@ _LOGGER: logging.Logger = logging.getLogger(__name__)
 MAP_ARCH: dict[CpuArch, str] = {
     CpuArch.AARCH64: "linux/arm64",
     CpuArch.AMD64: "linux/amd64",
+    CpuArch.ARMV7: "linux/arm/v7",
 }
 
 

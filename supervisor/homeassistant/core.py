@@ -56,6 +56,7 @@ from ..resolution.const import ContextType, IssueType
 from ..utils.sentry import async_capture_exception
 from .const import (
     LANDINGPAGE,
+    LANDINGPAGE_IMAGE,
     SAFE_MODE_FILENAME,
     WATCHDOG_MAX_ATTEMPTS,
     WATCHDOG_RETRY_SECONDS,
@@ -190,6 +191,9 @@ class HomeAssistantCore(JobGroup):
     )
     async def install_landingpage(self) -> None:
         """Install a landing page."""
+        # Our landing page lives in its own repository, separate from Core
+        self.sys_homeassistant.set_image(LANDINGPAGE_IMAGE)
+
         # Try to use a preinstalled landingpage
         try:
             await self.instance.attach(
@@ -205,7 +209,8 @@ class HomeAssistantCore(JobGroup):
             return
 
         _LOGGER.info("Setting up Home Assistant landingpage")
-        install_image = self.sys_homeassistant.install_image
+        # install_image = self.sys_homeassistant.install_image
+        install_image = LANDINGPAGE_IMAGE
         while True:
             try:
                 await self.instance.install(LANDINGPAGE, image=install_image)
